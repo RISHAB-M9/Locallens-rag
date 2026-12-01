@@ -1,0 +1,11 @@
+[project]
+name = "locallens-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "pypdf>=7.2.0",
+]
