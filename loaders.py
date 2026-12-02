@@ -24,3 +24,16 @@ print("TXT files:", len(txt_docs))
 
 print(pdf_docs[0].page_content[:300])
 print(pdf_docs[0].metadata)
+
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size = 750,
+    chunk_overlap = 100,
+    )
+
+
+all_docs = pdf_docs + txt_docs
+chunks = splitter.split_documents(all_docs)
+print(len(chunks))
+print(chunks[0].metadata)
