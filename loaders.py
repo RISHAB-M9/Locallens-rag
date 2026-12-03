@@ -1,4 +1,8 @@
 from langchain_community.document_loaders import DirectoryLoader,PyPDFLoader,TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_ollama import OllamaEmbeddings
+from langchain_chroma import Chroma
+
 
 pdf_loader = DirectoryLoader(
     path="DATA",
@@ -17,16 +21,11 @@ txt_loader = DirectoryLoader(
 pdf_docs = pdf_loader.load()
 txt_docs = txt_loader.load()
 
-
 print("PDF pages:", len(pdf_docs))
 print("TXT files:", len(txt_docs))
 
 
-print(pdf_docs[0].page_content[:300])
-print(pdf_docs[0].metadata)
 
-
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 splitter = RecursiveCharacterTextSplitter(
     chunk_size = 750,
     chunk_overlap = 100,
@@ -36,4 +35,23 @@ splitter = RecursiveCharacterTextSplitter(
 all_docs = pdf_docs + txt_docs
 chunks = splitter.split_documents(all_docs)
 print(len(chunks))
-print(chunks[0].metadata)
+
+
+embedding = OllamaEmbeddings(
+    model="nomic-embed-text"
+
+)
+
+
+
+LOCLEN = Chroma(
+    collection_name = "locallens",
+    embedding_function = embedding,
+    persist_directory = "CHROMA_DB"
+)
+LOCLEN.add_documents(chunks)
+
+Fresult  = LOCLEN.as_retriever().invoke("Yuvraj Singh sixes in an over 2007")
+
+
+print(Fresult)
