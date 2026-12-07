@@ -18,8 +18,8 @@ print("PDF pages:", len(pdf_docs))
 
 
 splitter = RecursiveCharacterTextSplitter(
-    chunk_size = 1000,
-    chunk_overlap = 150,
+    chunk_size = 400,
+    chunk_overlap = 80,
     length_function=len,
     separators=["\n\n", "\n", " ", ""]
     )
@@ -48,8 +48,9 @@ retriever = LOCLEN.as_retriever(
     search_kwargs={"k": 10}
 )
 
-Fresult = retriever.invoke(
-    "Who hit six sixes in an over in the 2007 T20 World Cup?"
-)
+Fresult = retriever.invoke("who hit six sixes in an over against england" )
 
 print(Fresult)
+
+for doc in Fresult:
+    print(doc.page_content)
