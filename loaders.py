@@ -27,7 +27,7 @@ splitter = RecursiveCharacterTextSplitter(
 
 all_docs = pdf_docs 
 chunks = splitter.split_documents(all_docs)
-print(len(chunks))
+print("THE NUMBER OF CHUNKS ARE:",len(chunks))
 
 
 embedding = OllamaEmbeddings(
@@ -45,12 +45,9 @@ LOCLEN = Chroma(
 LOCLEN.add_documents(chunks)
 
 retriever = LOCLEN.as_retriever(
-    search_kwargs={"k": 10}
-)
+    )
 
 Fresult = retriever.invoke("who hit six sixes in an over against england" )
 
 print(Fresult)
 
-for doc in Fresult:
-    print(doc.page_content)
