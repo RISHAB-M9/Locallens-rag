@@ -18,8 +18,8 @@ print("PDF pages:", len(pdf_docs))
 
 
 splitter = RecursiveCharacterTextSplitter(
-    chunk_size = 400,
-    chunk_overlap = 80,
+    chunk_size = 700,
+    chunk_overlap = 20,
     length_function=len,
     separators=["\n\n", "\n", " ", ""]
     )
@@ -47,7 +47,5 @@ LOCLEN.add_documents(chunks)
 retriever = LOCLEN.as_retriever(
     )
 
-Fresult = retriever.invoke("who hit six sixes in an over against england" )
-
-print(Fresult)
+print("CHUNKS CREATED")
 

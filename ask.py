@@ -34,18 +34,29 @@ for doc in retrieved_docs:
 context = "\n\n".join(doc.page_content for doc in retrieved_docs)
 
 prompt = f"""
-
 You are a question-answering assistant.
 Answer the user's question using ONLY the provided context.
 
 Rules:
-1. Answer only what the user explicitly asks.
-2. Keep the answer short and direct.
-3. Use only 1-2 sentences.
-4. Do not provide additional background information.
-5. Do not repeat the retrieved context.
-6. If the answer is not available in the context, say:
-   "I don't know based on the provided documents."
+1. Understand the meaning and intent of the user's question.
+2. Match the question with relevant information in the context,
+   even when different words or phrases are used.
+3. If the question asks who a person is, identify the person
+   using all relevant clues in the context.
+4. For example, phrases such as "battled cancer",
+   "diagnosed with cancer", and "underwent chemotherapy"
+   refer to related information.
+5. If the context identifies the person associated with
+   these events, return that person's full name.
+6. If multiple documents are retrieved, choose the person
+   whose information most closely matches the question.
+7. Ignore unrelated information.
+8. Answer only what the user explicitly asks.
+9. Keep the answer short and direct.
+10. Do not guess or invent information.
+11. If the answer cannot be identified confidently from
+    the context, respond:
+    "I don't know based on the provided documents."
 
 
 Context:
